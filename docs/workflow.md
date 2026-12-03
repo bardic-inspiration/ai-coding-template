@@ -6,16 +6,17 @@ Everything Git and GitHub lives here.
 
 Every change takes the same path, whichever mode produced it
 ([`AGENTS.md`](../AGENTS.md) "How work happens"): a task, a branch, a PR with
-a green check, a human merge — and one squash commit on `main` as the record.
+a green check, and one squash commit on `main` as the record.
 
 ## Issues
 
 An issue is a prompt that outlives its session: the task, written down where
 the next session — or you, next month — can find it.
 
-- **Routines always work from an issue.** An interactive session files one for
-  work it won't finish itself; a task that comes from chat and lands in this
-  session's PR needs no issue — the PR description carries it.
+- **Routines and orchestrated workers always work from an issue.** An
+  interactive session files one for work it won't finish itself; a task that
+  comes from chat and lands in this session's PR needs no issue — the PR
+  description carries it.
 - **Sized for one PR.** If it won't fit, split it before starting.
 - **Testable acceptance criteria**, derived from the `SPEC.md` section the
   issue cites. They're the failing tests to write first
@@ -45,14 +46,30 @@ Labels are lowercase, colon-scoped where hierarchical (`area:parser`).
 
 ### The queue
 
-A routine that isn't handed an issue takes the **lowest-numbered open issue
-labeled `task` or `bug`** that has no open PR linked to it, isn't labeled
-`needs-discussion`, and has every "Depends on" issue closed. Filing order is
-priority and dependency order — file prerequisites first.
+[`spec/roadmap.md`](../spec/roadmap.md#order) sets the order of tracking issues
+(open `plan` issues, then Spot Fixes if used, then ongoing tracks if used).
+Their native sub-issues, in GitHub's order, form one queue:
 
-The rule assumes one picker at a time. Routines that run in parallel each
-work their own queue, split by a label such as `area:parser`. Plans don't
-change the queue: a plan's tasks are filed only when their phase opens
+- **Active queue:** the first open tracking issue in the roadmap's order
+  ([Active queue](../spec/roadmap.md#active-queue)). Placing and picking start
+  there, and ongoing tracks come after it.
+- **Place** every new `task` or `bug` issue under its tracking issue with
+  `sub_issue_write` (`add`), and move it before the first issue that depends on
+  it (`reprioritize`), saying why in a comment. If unsure where it belongs,
+  leave it unparented and ask the maintainer.
+- **Pick:** place any unparented issues first (in an interactive session; an
+  orchestrator reports them instead), then take the first open issue in the
+  roadmap's order (depth-first across tracking issues' sub-issues) that has no
+  open PR linked to it, isn't labeled `needs-discussion`, and has every
+  `Depends on` issue closed. If the project has no tracking issues yet, fall
+  back to the lowest-numbered open `task` or `bug` issue meeting the same
+  conditions.
+
+For parallel work, an orchestrator ([`orchestration.md`](orchestration.md))
+coordinates workers — one task at a time per tracking issue, in order, capped
+at two running workers — or parallel standalone routines split their queues by
+a label such as `area:parser`. Plans keep the queue clean by filing each
+phase's tasks only when that phase opens
 ([`spec-driven-development.md`](spec-driven-development.md) "Plans").
 
 ### Closing
@@ -219,14 +236,21 @@ the PR's own comments are the report. How a session watches is tool-specific
 
 ## Merging
 
-<!-- TEMPLATE: confirm who merges. The default keeps a human in the loop on
-every change. -->
+<!-- TEMPLATE: confirm who merges. By default, humans merge PRs from
+interactive sessions and standalone routines, while orchestrated workers
+squash-merge their own PRs once ready (docs/orchestration.md "Ready to merge").
+If you want human-only merges everywhere, update docs/orchestration.md to
+match. -->
 
-- **A human reviews and merges.** Agents open and fix PRs; they don't merge
-  them.
+- **Ordinary sessions:** a human reviews and merges. Interactive sessions and
+  standalone routines open and fix PRs; they don't merge them.
+- **Orchestrated workers:** a worker squash-merges its own PR once it is
+  [ready to merge](orchestration.md#ready-to-merge), with the orchestrator as a
+  fallback.
 - Merge when `gate` and `pr-title` are green on the latest commit, the branch
-  is up to date with `main`, and review threads are resolved. After reviewing,
-  **"Enable auto-merge"** lets GitHub merge the moment that's all true.
+  is up to date with `main`, every review thread is resolved, and no review
+  requests changes. After reviewing, **"Enable auto-merge"** lets GitHub merge
+  the moment that's all true.
 - Land with **"Squash and merge,"** and check the pre-filled message reads
   well as a commit.
 - **Dependency updates** from Dependabot need no issue: read what changed, and

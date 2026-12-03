@@ -18,9 +18,9 @@ before filing. See docs/workflow.md.
 ## Spec reference
 
 <!--
-The SPEC.md section this implements, and — if it's part of a plan — the plan
-issue and phase (file it as a sub-issue of the plan). The acceptance criteria
-below derive from that section's statements.
+The SPEC.md section this implements, and its tracking issue — file it as an
+ordered sub-issue of the active queue in spec/roadmap.md (plan, Spot Fixes, or
+track). The acceptance criteria below derive from that section's statements.
 
 Depends on #   (delete this line if nothing blocks it)
 -->

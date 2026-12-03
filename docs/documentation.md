@@ -14,8 +14,9 @@ defect.
 ## Present tense; history lives in git
 
 - Docs describe the project **as it is now**. The active future lives in
-  plan issues on GitHub; the past lives in git — squash commits, PRs, and
-  issues ([`spec-driven-development.md`](spec-driven-development.md)
+  plan issues on GitHub, ordered by [`spec/roadmap.md`](../spec/roadmap.md);
+  the past lives in git — squash commits, PRs, and issues
+  ([`spec-driven-development.md`](spec-driven-development.md)
   "Three tenses, three homes").
 - A doc that has done its job is deleted, not moved to an archive folder.
   Superseded text is replaced, not struck through or annotated.
@@ -56,8 +57,10 @@ defect.
 - **Root meta-files** keep the open-source convention of `ALL-CAPS.md`:
   `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `LICENSE`, `AGENTS.md`,
   `CLAUDE.md`, `SPEC.md`.
-- **Everything under `docs/`:** `kebab-case.md`. Spec areas, once the spec is
-  split, are `docs/spec/<area>.md`.
+- **Everything under `docs/` and `spec/`:** `kebab-case.md`.
+  [`spec/roadmap.md`](../spec/roadmap.md) sits outside `docs/` and holds the
+  build order of tracking issues. Spec areas, once the spec is split, are
+  `docs/spec/<area>.md`.
 - **Stable IDs** that docs cite, like invariants: a short uppercase prefix
   plus a number (`INV-3`). Never reuse or renumber one; retire it.
 - **Branches, commits, and labels:** [`workflow.md`](workflow.md).
@@ -77,10 +80,12 @@ The docs are reconciled periodically, not continuously. An audit checks that:
 - **the spec describes `main`** — no stale statements, no `Planned` marker
   whose plan issue is closed, no history (version annotations, amendment tables,
   past-tense narration);
-- **only live documents exist** — nothing future-tense or finished lives as
-  a file, and resolved open questions are gone from the spec;
+- **only live documents exist** — nothing finished or task-level lives as a
+  file, resolved open questions are gone from the spec, and
+  [`spec/roadmap.md`](../spec/roadmap.md) lists only live tracking issues (no
+  design, no tasks);
 - **status matches GitHub** — anything the docs report about what's built or
-  what's next matches the actual issues, PRs, and milestones;
+  what's next matches the actual issues, PRs, and plans;
 - **links resolve**, and cross-references use identical spelling;
 - **`check` is the gate** — AGENTS.md "Commands" and `ci.yml` run the same
   command;

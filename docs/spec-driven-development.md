@@ -21,8 +21,11 @@ Keep them apart:
 | **History** | Past — what changed, and why | Squash commits, closed PRs and issues | Forever | On demand, never by default |
 
 **The repo holds only the present; GitHub holds the active future; git holds
-the past.** Nothing future-tense or finished is ever a file in the tree — an
-archive in the tree is noise in every search a session runs.
+the past.** Nothing finished or task-level is ever a file in the tree — an
+archive in the tree is noise in every search a session runs. The one ordering
+file is [`spec/roadmap.md`](../spec/roadmap.md): it lists only the current
+order of live tracking issues (plans, Spot Fixes, ongoing tracks), never design
+and never tasks.
 
 ## What a spec contains
 
@@ -32,7 +35,7 @@ order, and drop the rest.
 
 | Part | Contains | Leave out |
 |---|---|---|
-| **Purpose & non-goals** | What the project is, who it's for, and what it deliberately isn't. The non-goals are the scope guard. | Pitch, roadmap. |
+| **Purpose & non-goals** | What the project is, who it's for, and what it deliberately isn't. The non-goals are the scope guard. | Pitch, roadmap ([`spec/roadmap.md`](../spec/roadmap.md)). |
 | **Invariants** | 3–7 timeless, testable rules, each with a stable ID (`INV-1`). A change that breaks one is wrong even if CI is green. | How each is enforced — that lives in the test or lint rule that names it. |
 | **Concepts** | The core nouns, each defined once. | |
 | **Architecture** | Components, what each owns, and the boundaries between them. | File layout the code already shows. |
@@ -41,9 +44,10 @@ order, and drop the rest.
 | **Quality bars** | Budgets as numbers: latency, size, supported platforms, security posture. | Aspirations without a number. |
 | **Open questions** | What is still undecided. **Not contract** — don't build against it; resolve it first. | Anything decided. |
 
-**Never in the spec:** build phases or task lists (a plan), status ("done",
-"in progress"), amendment history or version annotations, meeting notes, and
-long accounts of rejected alternatives (the PR).
+**Never in the spec:** build phases or task lists (a plan), build order
+([`spec/roadmap.md`](../spec/roadmap.md)), status ("done", "in progress"),
+amendment history or version annotations, meeting notes, and long accounts of
+rejected alternatives (the PR).
 
 ## Writing it
 
@@ -97,12 +101,14 @@ long accounts of rejected alternatives (the PR).
 A **plan** turns a spec change too big for one PR into ordered work. The first
 build is a plan; so is any large feature afterwards. A plan is a GitHub issue
 labeled `plan` ([template](../.github/ISSUE_TEMPLATE/plan.md)) — never a file.
+[`spec/roadmap.md`](../spec/roadmap.md) lists open plans in build order.
 
 1. **Propose.** Open the plan issue: goal, phases with Entry / Build / Exit
    criteria, out of scope. In a PR, write the behavior it will build into the
-   spec, marked `Planned (#N):`.
-2. **Open a phase.** File the phase's tasks as sub-issues of the plan — each
-   citing the spec section it implements, with `Depends on #N` where order
+   spec, marked `Planned (#N):`, and add the plan to
+   [`spec/roadmap.md`](../spec/roadmap.md).
+2. **Open a phase.** File the phase's tasks as ordered sub-issues of the plan —
+   each citing the spec section it implements, with `Depends on #N` where order
    matters. Later phases wait until theirs opens, so the queue only ever holds
    work that's ready.
 3. **Build.** Sessions work the tasks through the working loop
@@ -113,7 +119,8 @@ labeled `plan` ([template](../.github/ISSUE_TEMPLATE/plan.md)) — never a file.
    failed or partial pass isn't a close: file the gaps as sub-issues of the
    same phase.
 5. **Finish.** When the last phase passes, confirm no `Planned (#N)` marker is
-   left in the spec, and close the plan.
+   left in the spec, close the plan, and remove it from
+   [`spec/roadmap.md`](../spec/roadmap.md).
 
 A plan holds only the *how* — order, slicing, and done-criteria. Design
 deliberation happens in the tasks' issues and PRs, and its outcome goes into
@@ -127,8 +134,10 @@ The doc audit ([`documentation.md`](documentation.md) "Doc audit") checks that:
   whose plan issue is closed;
 - the spec carries no history — no version annotations, amendment tables, or
   past-tense narration;
-- resolved open questions are gone, and nothing future-tense or finished
-  lives as a file in the tree.
+- resolved open questions are gone, and nothing finished or task-level lives as
+  a file in the tree;
+- [`spec/roadmap.md`](../spec/roadmap.md) lists only live tracking issues, with
+  no design and no tasks.
 
 Periodically, a **conformance audit** checks `main` against the whole spec,
 including the seams no single issue owned. Its findings are ordinary `bug` and

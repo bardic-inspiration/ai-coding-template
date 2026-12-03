@@ -9,12 +9,13 @@ scheduled — and you build a project the same way. Delete this file and
 
 | Path | Purpose |
 |---|---|
-| [`AGENTS.md`](AGENTS.md) | The canonical guide for any agent: the two modes, hard rules, working loop, routing table, commands. |
+| [`AGENTS.md`](AGENTS.md) | The canonical guide for any agent: modes and orchestration, hard rules, working loop, routing table, commands. |
 | [`SPEC.md`](SPEC.md) | The spec skeleton — right-size it ([`docs/spec-driven-development.md`](docs/spec-driven-development.md)). |
-| [`CLAUDE.md`](CLAUDE.md) | Imports `AGENTS.md` for Claude Code, and adds its specifics: PR watching, configuration, skills. |
+| [`spec/roadmap.md`](spec/roadmap.md) | Build order of tracking issues (plans, Spot Fixes, ongoing tracks) and active-queue rules. |
+| [`CLAUDE.md`](CLAUDE.md) | Imports `AGENTS.md` for Claude Code, and adds its specifics: PR watching, sub-issues, orchestration, configuration, skills. |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Human setup, and the short version of the rules. |
 | [`README.md`](README.md) | Project README skeleton. |
-| [`docs/`](docs/) | Five protocol docs: spec-driven development (including plans), workflow (everything Git and GitHub), testing, CI, and documentation. |
+| [`docs/`](docs/) | Six protocol docs: spec-driven development (including plans), workflow (everything Git and GitHub), orchestration, testing, CI, and documentation. |
 | [`.github/`](.github/) | The CI gate; the PR title check, which also blocks spikes from merging; Dependabot for Actions; issue templates (task, bug, docs, plan); the PR template. |
 | [`.claude/`](.claude/) | `settings.json` (permissions and the SessionStart hook), the hook script, and the `ask-me` / `grill-me` skills. |
 | [`.gitignore`](.gitignore) | Stack-agnostic baseline. |
@@ -59,8 +60,9 @@ grep -rnE '\{\{[A-Z_0-9]+\}\}|TEMPLATE:' --exclude-dir=.git .
    gate, the hook) are Phase 0's work, below.
 3. **Write the spec, right-sized**
    ([`docs/spec-driven-development.md`](docs/spec-driven-development.md)).
-4. **Open the initial-build plan** from the Plan issue template. Add phases up
-   to your first release; Phase 0 is the same for every project — paste it in:
+4. **Open the initial-build plan** from the Plan issue template, and add it to
+   [`spec/roadmap.md`](spec/roadmap.md). Add phases up to your first release;
+   Phase 0 is the same for every project — paste it in:
 
    ```markdown
    ### Phase 0 — Repository scaffold
