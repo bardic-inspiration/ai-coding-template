@@ -23,13 +23,25 @@ For a spike in a cloud session, where the branch name is assigned, the
 `spike:` PR title is what marks it ([`docs/workflow.md`](docs/workflow.md)
 "Spikes").
 
-## Plans
+## Sub-issues
 
-A plan's tasks are native sub-issues: file each task issue, then attach it to
-the plan with `sub_issue_write`, and read a plan's progress with
-`issue_read` (`get_sub_issues`)
-([`docs/spec-driven-development.md`](docs/spec-driven-development.md)
-"Plans").
+Attach a task issue to its tracking issue (the active queue in
+[`spec/roadmap.md`](spec/roadmap.md#active-queue)) with `sub_issue_write`
+(`add`), then move it into place with `reprioritize`
+([`docs/workflow.md`](docs/workflow.md#the-queue)). Read progress and order
+with `issue_read` (`get_sub_issues`), and find a task's parent with
+`get_parent`.
+
+## Orchestration
+
+An orchestrator ([`docs/orchestration.md`](docs/orchestration.md)) edits no
+files and never pushes. Each worker watches its own PR, as "Watching PRs"
+says, and merges it when it is ready
+([Ready to merge](docs/orchestration.md#ready-to-merge)); the orchestrator
+doesn't subscribe to worker PRs, since a PR's events reach only one session.
+The model and effort for each role in
+[Roles](docs/orchestration.md#roles) are the standing instructions for
+`create_session`.
 
 ## Configuration
 

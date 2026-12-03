@@ -17,15 +17,16 @@ tracker (open plan issues, the issue queue) rather than restating it here. -->
 ## How this repo is built
 
 This project is built largely by AI coding sessions — some interactive, some
-running on a schedule — in small, verifiable steps:
+running on a schedule or orchestrated — in small, verifiable steps:
 
 - **The task is the prompt, the PR is the response, review is the evaluation,
   and the squash commit on `main` is the record.**
 - [`SPEC.md`](SPEC.md) is the source of truth for what to build; work bigger
   than one PR is sequenced by a plan — a GitHub issue, with its tasks as
-  sub-issues.
+  ordered sub-issues — and [`spec/roadmap.md`](spec/roadmap.md) sets the order
+  tracking issues are worked in.
 - Every change passes the same gate — one `check` command, run locally and in
-  CI — and a human merges it.
+  CI — and lands by squash merge.
 - So `git log` on `main` reads one line per change, with its why in the body.
 
 Agents and humans starting fresh should read [`AGENTS.md`](AGENTS.md) first.

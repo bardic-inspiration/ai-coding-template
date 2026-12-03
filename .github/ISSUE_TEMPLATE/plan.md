@@ -8,8 +8,9 @@ assignees: ""
 
 <!--
 A plan holds only the *how*: order, slicing, and done-criteria. The behavior
-it builds is written into SPEC.md, marked `Planned (#<this issue>):`. Each
-phase's tasks become sub-issues of this one when the phase opens. Lifecycle:
+it builds is written into SPEC.md, marked `Planned (#<this issue>):`. Add this
+plan to spec/roadmap.md in build order. Each phase's tasks become ordered
+sub-issues of this one when the phase opens. Lifecycle:
 docs/spec-driven-development.md "Plans".
 -->
 
