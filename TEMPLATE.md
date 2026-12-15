@@ -17,7 +17,7 @@ scheduled — and you build a project the same way. Delete this file and
 | [`README.md`](README.md) | Project README skeleton. |
 | [`docs/`](docs/) | Five protocol docs: spec-driven development (including plans), workflow (everything Git and GitHub), testing, CI, and documentation. |
 | [`.github/`](.github/) | The CI gate; the PR title check, which also blocks spikes from merging; Dependabot for Actions; issue templates (task, bug, docs, plan); the PR template. |
-| [`.claude/`](.claude/) | `settings.json` (permissions and the SessionStart hook), the hook script, and the `ask-me`, `grill-me`, `next-subissue`, `sentinel`, and `evaluate` skills. |
+| [`.claude/`](.claude/) | `settings.json` (permissions and the SessionStart hook), the hook script, and the `ask-me`, `grill-me`, `write-spec`, `next-subissue`, `sentinel`, and `evaluate` skills. |
 | [`.gitignore`](.gitignore) | Stack-agnostic baseline. |
 | [`LICENSE`](LICENSE) | MIT, with placeholders. |
 | [`.llm-facts.yml`](.llm-facts.yml) | Optional AI-usage disclosure label source. |
