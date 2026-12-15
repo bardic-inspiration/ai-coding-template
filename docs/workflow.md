@@ -65,10 +65,9 @@ Their native sub-issues, in GitHub's order, form one queue:
   back to the lowest-numbered open `task` or `bug` issue meeting the same
   conditions.
 
-For parallel work, an orchestrator ([`orchestration.md`](orchestration.md))
-coordinates workers — one task at a time per tracking issue, in order, capped
-at two running workers — or parallel standalone routines split their queues by
-a label such as `area:parser`. Plans keep the queue clean by filing each
+For parallel work, the `sentinel` skill runs a plan's tasks one at a time, in
+order, into an integration branch — or parallel standalone routines split
+their queues by a label such as `area:parser`. Plans keep the queue clean by filing each
 phase's tasks only when that phase opens
 ([`spec-driven-development.md`](spec-driven-development.md) "Plans").
 
@@ -236,17 +235,14 @@ the PR's own comments are the report. How a session watches is tool-specific
 
 ## Merging
 
-<!-- TEMPLATE: confirm who merges. By default, humans merge PRs from
-interactive sessions and standalone routines, while orchestrated workers
-squash-merge their own PRs once ready (docs/orchestration.md "Ready to merge").
-If you want human-only merges everywhere, update docs/orchestration.md to
-match. -->
+<!-- TEMPLATE: confirm who merges. By default, a human merges every PR into
+`main`; the `sentinel` skill merges only into its own integration branch. -->
 
-- **Ordinary sessions:** a human reviews and merges. Interactive sessions and
-  standalone routines open and fix PRs; they don't merge them.
-- **Orchestrated workers:** a worker squash-merges its own PR once it is
-  [ready to merge](orchestration.md#ready-to-merge), with the orchestrator as a
-  fallback.
+- **Into `main`:** a human reviews and merges. Sessions and routines open and
+  fix PRs; they don't merge them.
+- **Into a `sentinel` integration branch:** `sentinel` squash-merges a worker's
+  PR after `check` passes locally and the PR's checks are green. Its final PR
+  to `main` is a human's to merge.
 - Merge when `gate` and `pr-title` are green on the latest commit, the branch
   is up to date with `main`, every review thread is resolved, and no review
   requests changes. After reviewing, **"Enable auto-merge"** lets GitHub merge

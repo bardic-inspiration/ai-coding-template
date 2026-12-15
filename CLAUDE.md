@@ -34,14 +34,10 @@ with `issue_read` (`get_sub_issues`), and find a task's parent with
 
 ## Orchestration
 
-An orchestrator ([`docs/orchestration.md`](docs/orchestration.md)) edits no
-files and never pushes. Each worker watches its own PR, as "Watching PRs"
-says, and merges it when it is ready
-([Ready to merge](docs/orchestration.md#ready-to-merge)); the orchestrator
-doesn't subscribe to worker PRs, since a PR's events reach only one session.
-The model and effort for each role in
-[Roles](docs/orchestration.md#roles) are the standing instructions for
-`create_session`.
+[`sentinel`](.claude/skills/sentinel/SKILL.md) runs a plan end to end. It never
+builds or subscribes to worker PRs, since a PR's events reach only one session;
+each worker watches its own PR, as "Watching PRs" says. The model and effort for
+each role are set in the skill's steps.
 
 ## Configuration
 
@@ -58,3 +54,6 @@ Project skills live in [`.claude/skills/`](.claude/skills/).
 |---|---|
 | [`ask-me`](.claude/skills/ask-me/SKILL.md) | The goal or scope is still fuzzy — interview to form intent before any plan exists. |
 | [`grill-me`](.claude/skills/grill-me/SKILL.md) | A plan exists — stress-test it for failure modes before building it. |
+| [`next-subissue`](.claude/skills/next-subissue/SKILL.md) | Build the next open task of a plan, in its listed order, as a PR into an integration branch, and watch it to green. |
+| [`sentinel`](.claude/skills/sentinel/SKILL.md) | Run a whole plan unattended (`/sentinel #<plan> /next-subissue`): one worker per task, each PR merged into an integration branch after `check`, a review, then the final PR to `main` for a human. |
+| [`evaluate`](.claude/skills/evaluate/SKILL.md) | Score a spike, module, or feature against criteria with fixtures and measurements, recording each round as a baseline with checkable goals. |
